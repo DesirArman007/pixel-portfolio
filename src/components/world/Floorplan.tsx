@@ -14,7 +14,8 @@ import {
   ROOM_BY_ID,
   type RoomZone,
 } from '../../game/config/worldConfig';
-import type { Direction } from '../../game/engine/usePlayerMovement';
+import type { Direction, EnergyBlastEntity } from '../../game/engine/usePlayerMovement';
+import { EnergyBlast } from '../../game/entities/EnergyBlast';
 import { Player } from '../../game/entities/Player';
 import { RoomShell } from '../rooms/RoomShell';
 import { HallwayLantern } from '../rooms/RoomPrimitives';
@@ -28,6 +29,7 @@ import { ContactRoom } from '../rooms/ContactRoom';
 interface FloorplanProps {
   playerPos: { x: number; y: number };
   jumpHeight: number;
+  blasts: EnergyBlastEntity[];
   isMoving: boolean;
   direction: Direction;
   nearbyRoom: RoomZone | null;
@@ -37,6 +39,7 @@ interface FloorplanProps {
 export const Floorplan: React.FC<FloorplanProps> = ({
   playerPos,
   jumpHeight,
+  blasts,
   isMoving,
   direction,
   nearbyRoom,
@@ -206,6 +209,11 @@ export const Floorplan: React.FC<FloorplanProps> = ({
             >
               <ContactRoom />
             </RoomShell>
+
+            {/* Active Blue Energy Blasts */}
+            {blasts.map((blast) => (
+              <EnergyBlast key={blast.id} blast={blast} />
+            ))}
 
             {/* Controllable Player Sprite */}
             <Player

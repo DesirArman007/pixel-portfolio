@@ -10,8 +10,19 @@ import { collidesWithWalls, findNearestHotspot } from './collision';
 export const PLAYER_SPEED_DEFAULT = 240;
 const JUMP_VELOCITY = 290;
 const GRAVITY = 1200;
+const BLAST_SPEED = 480;
+const BLAST_MAX_AGE = 0.75;
 
 export type Direction = 'up' | 'down' | 'left' | 'right';
+
+export interface EnergyBlastEntity {
+  id: number;
+  x: number;
+  y: number;
+  vx: number;
+  vy: number;
+  age: number;
+}
 
 interface UsePlayerMovementOptions {
   paused: boolean;
@@ -21,6 +32,7 @@ interface UsePlayerMovementOptions {
 export function usePlayerMovement({ paused, onInspect }: UsePlayerMovementOptions) {
   const [pos, setPos] = useState({ x: 490, y: 298 });
   const [jumpHeight, setJumpHeight] = useState(0);
+  const [blasts, setBlasts] = useState<EnergyBlastEntity[]>([]);
   const [isMoving, setIsMoving] = useState(false);
   const [direction, setDirection] = useState<Direction>('down');
   const [nearbyRoom, setNearbyRoom] = useState<RoomZone | null>(null);
@@ -30,11 +42,46 @@ export function usePlayerMovement({ paused, onInspect }: UsePlayerMovementOption
   const posRef = useRef(pos);
   posRef.current = pos;
 
+  const directionRef = useRef(direction);
+  directionRef.current = direction;
+
   const jumpZRef = useRef(0);
   const jumpVelRef = useRef(0);
+  const blastsRef = useRef<EnergyBlastEntity[]>([]);
+  const nextBlastIdRef = useRef(1);
+  const lastAttackAtRef = useRef(0);
 
   const nearbyRoomRef = useRef(nearbyRoom);
   nearbyRoomRef.current = nearbyRoom;
+
+  const triggerAttack = useCallback(() => {
+    if (paused) return;
+    const now = performance.now();
+    if (now - lastAttackAtRef.current < 180) return;
+    lastAttackAtRef.current = now;
+
+    const dir = directionRef.current;
+    let vx = 0;
+    let vy = 0;
+    if (dir === 'left') vx = -BLAST_SPEED;
+    else if (dir === 'right') vx = BLAST_SPEED;
+    else if (dir === 'up') vy = -BLAST_SPEED;
+    else vy = BLAST_SPEED;
+
+    const spawnX = posRef.current.x + (vx !== 0 ? Math.sign(vx) * 16 : 0);
+    const spawnY = posRef.current.y - jumpZRef.current + (vy !== 0 ? Math.sign(vy) * 14 : 0);
+
+    const nextBlast: EnergyBlastEntity = {
+      id: nextBlastIdRef.current++,
+      x: spawnX,
+      y: spawnY,
+      vx,
+      vy,
+      age: 0,
+    };
+    blastsRef.current = [...blastsRef.current, nextBlast];
+    setBlasts(blastsRef.current);
+  }, [paused]);
 
   const triggerJump = useCallback(() => {
     if (paused) return;
@@ -102,6 +149,11 @@ export function usePlayerMovement({ paused, onInspect }: UsePlayerMovementOption
         }
       }
 
+      if ((key === 'j' || key === 'f') && !paused) {
+        e.preventDefault();
+        triggerAttack();
+      }
+
       if ((key === 'e' || key === 'enter') && !paused && nearbyRoomRef.current) {
         e.preventDefault();
         onInspect(nearbyRoomRef.current.id);
@@ -124,7 +176,7 @@ export function usePlayerMovement({ paused, onInspect }: UsePlayerMovementOption
       window.removeEventListener('keyup', handleKeyUp);
       window.removeEventListener('blur', handleBlur);
     };
-  }, [paused, onInspect]);
+  }, [paused, onInspect, triggerAttack]);
 
   useEffect(() => {
     let rafId = 0;
@@ -144,6 +196,21 @@ export function usePlayerMovement({ paused, onInspect }: UsePlayerMovementOption
             jumpVelRef.current = 0;
           }
           setJumpHeight(jumpZRef.current);
+        }
+
+        // Energy blast projectiles
+        if (blastsRef.current.length > 0) {
+          const updated: EnergyBlastEntity[] = [];
+          for (const b of blastsRef.current) {
+            const nx = b.x + b.vx * dt;
+            const ny = b.y + b.vy * dt;
+            const age = b.age + dt;
+            if (age < BLAST_MAX_AGE && !collidesWithWalls(nx, ny, 10)) {
+              updated.push({ ...b, x: nx, y: ny, age });
+            }
+          }
+          blastsRef.current = updated;
+          setBlasts(updated);
         }
 
         const keys = keysRef.current;
@@ -202,12 +269,14 @@ export function usePlayerMovement({ paused, onInspect }: UsePlayerMovementOption
   return {
     pos,
     jumpHeight,
+    blasts,
     isMoving,
     direction,
     nearbyRoom,
     currentRoomLabel,
     teleportToRoom,
     triggerJump,
+    triggerAttack,
     setVirtualKey,
   };
 }

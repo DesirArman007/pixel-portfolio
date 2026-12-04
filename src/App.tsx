@@ -19,6 +19,7 @@ export function App() {
   const {
     pos,
     jumpHeight,
+    blasts,
     isMoving,
     direction,
     nearbyRoom,
@@ -41,6 +42,7 @@ export function App() {
           <Floorplan
             playerPos={pos}
             jumpHeight={jumpHeight}
+            blasts={blasts}
             isMoving={isMoving}
             direction={direction}
             nearbyRoom={nearbyRoom}
