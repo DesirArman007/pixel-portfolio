@@ -1,0 +1,190 @@
+import React, { useEffect, useRef, useState } from 'react';
+import {
+  Calendar,
+  Coffee,
+  FlaskConical,
+  MessageCircle,
+  Star,
+  Zap,
+} from 'lucide-react';
+import type { RoomId } from '../data/portfolioData';
+import {
+  FLOOR_HEIGHT,
+  FLOOR_WIDTH,
+  type Direction,
+  type RoomZone,
+} from '../hooks/usePlayerMovement';
+import { Player } from './Player';
+import { RoomShell } from './rooms/RoomShell';
+import { HallwayLantern } from './rooms/RoomPrimitives';
+import { IntroCafeRoom } from './rooms/IntroCafeRoom';
+import { ProjectsRoom } from './rooms/ProjectsRoom';
+import { TechLabRoom } from './rooms/TechLabRoom';
+import { SideQuestsRoom } from './rooms/SideQuestsRoom';
+import { ExperienceRoom } from './rooms/ExperienceRoom';
+import { ContactRoom } from './rooms/ContactRoom';
+
+interface FloorplanProps {
+  playerPos: { x: number; y: number };
+  isMoving: boolean;
+  direction: Direction;
+  nearbyRoom: RoomZone | null;
+  onInspect: (id: RoomId) => void;
+}
+
+export const Floorplan: React.FC<FloorplanProps> = ({
+  playerPos,
+  isMoving,
+  direction,
+  nearbyRoom,
+  onInspect,
+}) => {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const [scale, setScale] = useState(1);
+
+  useEffect(() => {
+    const el = containerRef.current;
+    if (!el) return;
+
+    const updateScale = () => {
+      const availableWidth = el.clientWidth;
+      setScale(Math.min(1, availableWidth / FLOOR_WIDTH));
+    };
+
+    updateScale();
+    const observer = new ResizeObserver(updateScale);
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <div ref={containerRef} className="mx-auto w-full max-w-[1120px] px-2 sm:px-0 py-3">
+      {/* Lush green garden frame around the studio */}
+      <div className="rounded-2xl border-4 border-stone-900 bg-[#3a6b2c] p-2 sm:p-2.5 shadow-[0_14px_40px_rgba(0,0,0,0.5)]">
+        <div
+          style={{
+            height: FLOOR_HEIGHT * scale,
+          }}
+          className="relative w-full overflow-hidden rounded-xl border-4 border-[#5c3518] outline-2 outline-stone-900"
+        >
+          <div
+            style={{
+              width: FLOOR_WIDTH,
+              height: FLOOR_HEIGHT,
+              transform: `scale(${scale})`,
+              transformOrigin: 'top left',
+            }}
+            className="relative bg-wood-floor"
+          >
+            {/* Central hallway glowing lanterns */}
+            <HallwayLantern left={272} top={298} />
+            <HallwayLantern left={365} top={298} />
+            <HallwayLantern left={630} top={298} />
+            <HallwayLantern left={748} top={298} />
+
+            {/* Room 1: Coffee & Intro */}
+            <RoomShell
+              id="intro"
+              title="Coffee & Intro"
+              icon={<Coffee className="h-3.5 w-3.5 text-amber-700" />}
+              floorClass="bg-[#d9a16c]"
+              doorPosition="bottom"
+              doorOffsetPercent={50}
+              isActive={nearbyRoom?.id === 'intro'}
+              noPadding
+              onInspect={onInspect}
+              style={{ left: 20, top: 20, width: 240, height: 245 }}
+            >
+              <IntroCafeRoom />
+            </RoomShell>
+
+            {/* Room 2: Command Center (Projects) */}
+            <RoomShell
+              id="projects"
+              title="Command Center"
+              icon={<Zap className="h-3.5 w-3.5 text-amber-500" />}
+              floorClass="bg-[#232329]"
+              doorPosition="bottom"
+              doorOffsetPercent={50}
+              isActive={nearbyRoom?.id === 'projects'}
+              onInspect={onInspect}
+              style={{ left: 285, top: 20, width: 410, height: 245 }}
+            >
+              <ProjectsRoom onOpenSection={onInspect} />
+            </RoomShell>
+
+            {/* Room 3: The Tech Lab (Skills) */}
+            <RoomShell
+              id="skills"
+              title="The Tech Lab"
+              icon={<FlaskConical className="h-3.5 w-3.5 text-emerald-600" />}
+              floorClass="bg-tile-stripes"
+              doorPosition="bottom"
+              doorOffsetPercent={50}
+              isActive={nearbyRoom?.id === 'skills'}
+              onInspect={onInspect}
+              style={{ left: 720, top: 20, width: 380, height: 245 }}
+            >
+              <TechLabRoom />
+            </RoomShell>
+
+            {/* Room 4: Side Quests */}
+            <RoomShell
+              id="experiments"
+              title="Side Quests"
+              icon={<Star className="h-3.5 w-3.5 text-amber-500 fill-amber-400" />}
+              floorClass="bg-[#faf0e2]"
+              doorPosition="top"
+              doorOffsetPercent={50}
+              isActive={nearbyRoom?.id === 'experiments'}
+              onInspect={onInspect}
+              style={{ left: 20, top: 335, width: 240, height: 225 }}
+            >
+              <SideQuestsRoom />
+            </RoomShell>
+
+            {/* Room 5: Timeline Room (Experience) */}
+            <RoomShell
+              id="experience"
+              title="Timeline Room"
+              icon={<Calendar className="h-3.5 w-3.5 text-sky-700" />}
+              floorClass="bg-tile-grid"
+              doorPosition="top"
+              doorOffsetPercent={50}
+              isActive={nearbyRoom?.id === 'experience'}
+              onInspect={onInspect}
+              style={{ left: 285, top: 335, width: 450, height: 225 }}
+            >
+              <ExperienceRoom />
+            </RoomShell>
+
+            {/* Room 6: Comms Booth (Contact) */}
+            <RoomShell
+              id="contact"
+              title="Comms Booth"
+              icon={<MessageCircle className="h-3.5 w-3.5 text-violet-600" />}
+              floorClass="bg-[#faf0e2]"
+              doorPosition="top"
+              doorOffsetPercent={50}
+              isActive={nearbyRoom?.id === 'contact'}
+              onInspect={onInspect}
+              style={{ left: 760, top: 335, width: 340, height: 225 }}
+            >
+              <ContactRoom />
+            </RoomShell>
+
+            {/* Controllable Player Sprite */}
+            <Player
+              x={playerPos.x}
+              y={playerPos.y}
+              isMoving={isMoving}
+              direction={direction}
+              nearbyRoom={nearbyRoom}
+              onInspect={onInspect}
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};

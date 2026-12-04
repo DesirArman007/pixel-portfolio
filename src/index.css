@@ -1,0 +1,146 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-pixel: 'Silkscreen', monospace;
+    --font-display: 'Fredoka', sans-serif;
+    --font-sans: 'Inter', system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+  }
+}
+
+.font-pixel {
+  font-family: var(--font-pixel);
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-code {
+  font-family: var(--font-mono);
+}
+
+/* Brick wall header texture */
+.bg-brick-wall {
+  background-color: #9e4733;
+  background-image:
+    linear-gradient(335deg, rgba(0, 0, 0, 0.14) 23px, transparent 23px),
+    linear-gradient(155deg, rgba(0, 0, 0, 0.14) 23px, transparent 23px),
+    linear-gradient(335deg, rgba(0, 0, 0, 0.14) 23px, transparent 23px),
+    linear-gradient(155deg, rgba(0, 0, 0, 0.14) 23px, transparent 23px);
+  background-size: 58px 40px;
+  background-position: 0 2px, 4px 22px, 29px 22px, 34px 2px;
+}
+
+/* Warm hardwood floorboard texture */
+.bg-wood-floor {
+  background-color: #c28e5c;
+  background-image:
+    repeating-linear-gradient(
+      90deg,
+      rgba(92, 55, 24, 0.16) 0px,
+      rgba(92, 55, 24, 0.16) 2px,
+      transparent 2px,
+      transparent 48px
+    ),
+    repeating-linear-gradient(
+      0deg,
+      rgba(92, 55, 24, 0.08) 0px,
+      rgba(92, 55, 24, 0.08) 1px,
+      transparent 1px,
+      transparent 24px
+    );
+}
+
+/* Room floor patterns */
+.bg-tile-checker {
+  background-color: #f6efe2;
+  background-image:
+    linear-gradient(45deg, #eadbc4 25%, transparent 25%),
+    linear-gradient(-45deg, #eadbc4 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #eadbc4 75%),
+    linear-gradient(-45deg, transparent 75%, #eadbc4 75%);
+  background-size: 28px 28px;
+  background-position: 0 0, 0 14px, 14px -14px, -14px 0;
+}
+
+.bg-tile-stripes {
+  background-color: #fbf6ee;
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(218, 198, 174, 0.28) 0px,
+    rgba(218, 198, 174, 0.28) 16px,
+    transparent 16px,
+    transparent 32px
+  );
+}
+
+.bg-tile-grid {
+  background-color: #f2f7f5;
+  background-image:
+    linear-gradient(to right, rgba(16, 185, 129, 0.09) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(16, 185, 129, 0.09) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+.bg-tile-studio {
+  background-color: #f8f5ef;
+  background-image:
+    radial-gradient(rgba(120, 113, 108, 0.14) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+/* Neon glow animation */
+@keyframes neonPulse {
+  0%, 100% {
+    text-shadow:
+      0 0 6px #fff,
+      0 0 14px #f472b6,
+      0 0 28px #ec4899,
+      0 0 42px #db2777;
+  }
+  50% {
+    text-shadow:
+      0 0 4px #fff,
+      0 0 10px #f472b6,
+      0 0 20px #ec4899,
+      0 0 30px #db2777;
+  }
+}
+
+.neon-sign {
+  animation: neonPulse 3s ease-in-out infinite;
+}
+
+/* Character walking bob */
+@keyframes walkBob {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+.animate-walk-bob {
+  animation: walkBob 0.28s ease-in-out infinite;
+}
+
+@keyframes floatPrompt {
+  0%, 100% {
+    transform: translate(-50%, 0px);
+  }
+  50% {
+    transform: translate(-50%, -4px);
+  }
+}
+
+.animate-float-prompt {
+  animation: floatPrompt 1.2s ease-in-out infinite;
+}

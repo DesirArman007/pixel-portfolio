@@ -1,0 +1,66 @@
+import React from 'react';
+import { Briefcase, GraduationCap, Laptop, Rocket } from 'lucide-react';
+import { CornerPlant, PixelActionButton } from './RoomPrimitives';
+
+const TIMELINE_NODES = [
+  {
+    label: 'B.Tech / CS',
+    sub: 'Foundations',
+    icon: GraduationCap,
+    bg: 'bg-sky-100 text-sky-800',
+  },
+  {
+    label: 'Freelance',
+    sub: 'TAQA & GoTechy',
+    icon: Laptop,
+    bg: 'bg-indigo-100 text-indigo-800',
+  },
+  {
+    label: 'Backend Intern',
+    sub: '@ Tensorik',
+    icon: Briefcase,
+    bg: 'bg-amber-100 text-amber-800',
+  },
+  {
+    label: 'Open to',
+    sub: 'Exciting Roles!',
+    icon: Rocket,
+    bg: 'bg-rose-100 text-rose-700',
+  },
+];
+
+export const ExperienceRoom: React.FC = () => {
+  return (
+    <div className="relative flex h-full w-full flex-col items-center justify-center px-4 pt-2">
+      {/* Horizontal Connected Timeline */}
+      <div className="relative flex w-full items-start justify-between">
+        {/* Connecting emerald track */}
+        <div className="pointer-events-none absolute left-8 right-8 top-6 h-1 rounded-full bg-emerald-600" />
+
+        {TIMELINE_NODES.map((node) => {
+          const Icon = node.icon;
+          return (
+            <div key={node.label} className="relative z-10 flex w-1/4 flex-col items-center text-center">
+              <div
+                className={`flex h-12 w-12 items-center justify-center rounded-full border-2 border-stone-900 shadow-[0_2px_0_#1c1917] ${node.bg}`}
+              >
+                <Icon className="h-5 w-5" />
+              </div>
+              <span className="mt-1.5 font-display text-[10px] font-bold leading-tight text-stone-900">
+                {node.label}
+              </span>
+              <span className="text-[8px] font-medium text-stone-600">{node.sub}</span>
+            </div>
+          );
+        })}
+      </div>
+
+      <PixelActionButton variant="amber" className="mt-3">
+        View Full Journey →
+      </PixelActionButton>
+
+      <CornerPlant className="absolute bottom-0 left-0" />
+      <CornerPlant className="absolute bottom-0 right-0" />
+    </div>
+  );
+};
