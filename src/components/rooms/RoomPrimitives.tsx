@@ -10,23 +10,146 @@ export const RoomSconce: React.FC = () => (
 );
 
 export const CornerPlant: React.FC<{ className?: string }> = ({ className = '' }) => (
-  <div className={`pointer-events-none flex flex-col items-center z-10 ${className}`}>
-    <div className="flex items-end -space-x-1">
-      <span className="h-3.5 w-2 rounded-t-full border border-stone-900 bg-emerald-500 -rotate-18" />
-      <span className="h-5 w-2.5 rounded-t-full border border-stone-900 bg-emerald-400" />
-      <span className="h-3.5 w-2 rounded-t-full border border-stone-900 bg-emerald-600 rotate-18" />
-    </div>
-    <div className="h-3.5 w-4.5 rounded-b-md border-2 border-stone-900 bg-[#c26338] shadow-[1px_1px_0_#1c1917]" />
+  <div className={`pointer-events-none z-10 ${className}`}>
+    <svg
+      viewBox="0 0 283 347"
+      className="h-12 w-10"
+      xmlns="http://www.w3.org/2000/svg"
+      shapeRendering="crispEdges"
+      aria-hidden="true"
+    >
+      {/* Plant leaves - dark outlines */}
+      <g stroke="#171717" strokeWidth="7" strokeLinejoin="miter">
+        {/* Left leaf */}
+        <path
+          d="M105 202 H65 V189 H58 V180 H50 V145 H50 V111 H79 V119 H91 V133 H104 V149 H113 V202 Z"
+          fill="#347D27"
+        />
+
+        {/* Right leaf */}
+        <path
+          d="M170 202 H170 V149 H179 V133 H192 V119 H204 V111 H230 V145 H230 V180 H222 V189 H215 V202 Z"
+          fill="#347D27"
+        />
+
+        {/* Middle leaf */}
+        <path
+          d="M113 202 V151 H113 V124 H120 V94 H127 V77 H135 V72 H148 V77 H155 V94 H163 V124 H170 V151 V202 Z"
+          fill="#398C2B"
+        />
+      </g>
+
+      {/* Middle leaf details */}
+      <g fill="#56A83C">
+        <path d="M135 80 H148 V94 H155 V125 H148 V145 H135 V119 H127 V94 H135 Z" />
+        <rect x="135" y="68" width="13" height="8" />
+        <rect x="127" y="94" width="8" height="13" />
+      </g>
+      <g fill="#286C25">
+        <rect x="155" y="111" width="8" height="27" />
+        <rect x="148" y="145" width="14" height="22" />
+        <rect x="120" y="125" width="8" height="26" />
+        <rect x="135" y="158" width="13" height="35" />
+      </g>
+
+      {/* Left leaf details */}
+      <g fill="#55A83A">
+        <path d="M54 115 H77 V124 H91 V145 H105 V158 H93 V151 H78 V137 H65 V128 H54 Z" />
+        <rect x="62" y="145" width="14" height="13" />
+      </g>
+      <g fill="#286B25">
+        <rect x="78" y="132" width="13" height="21" />
+        <rect x="91" y="153" width="14" height="27" />
+        <rect x="64" y="163" width="14" height="20" />
+        <rect x="78" y="183" width="27" height="14" />
+      </g>
+
+      {/* Right leaf details */}
+      <g fill="#55A83A">
+        <path d="M178 145 H192 V124 H205 V115 H227 V128 H215 V137 H201 V151 H187 V158 H178 Z" />
+        <rect x="207" y="145" width="13" height="13" />
+      </g>
+      <g fill="#286B25">
+        <rect x="179" y="153" width="14" height="27" />
+        <rect x="193" y="132" width="13" height="21" />
+        <rect x="207" y="163" width="14" height="20" />
+        <rect x="179" y="183" width="27" height="14" />
+      </g>
+
+      {/* Pot body outline */}
+      <path
+        d="M64 242 H220 V258 H214 V278 H207 V293 H200 V306 H193 V313 H91 V306 H84 V293 H77 V278 H70 V258 H64 Z"
+        fill="#8F2525"
+        stroke="#171717"
+        strokeWidth="7"
+        strokeLinejoin="miter"
+      />
+
+      {/* Pot body */}
+      <path
+        d="M69 245 H214 V260 H207 V278 H200 V293 H193 V306 H91 V293 H84 V278 H77 V260 H69 Z"
+        fill="#A62F30"
+      />
+
+      {/* Pot rim outline */}
+      <rect
+        x="50"
+        y="204"
+        width="181"
+        height="34"
+        fill="#A52E30"
+        stroke="#171717"
+        strokeWidth="7"
+      />
+
+      {/* Rim highlights and shadows */}
+      <rect x="54" y="208" width="174" height="10" fill="#C95C5D" />
+      <rect x="54" y="220" width="174" height="14" fill="#A93234" />
+      <rect x="85" y="208" width="9" height="26" fill="#D06A69" />
+      <rect x="163" y="208" width="8" height="26" fill="#7E2225" />
+
+      {/* Pot shading */}
+      <g fill="#7C2023">
+        <rect x="65" y="246" width="14" height="32" />
+        <rect x="193" y="246" width="14" height="32" />
+        <rect x="84" y="278" width="8" height="21" />
+        <rect x="185" y="278" width="8" height="21" />
+        <rect x="92" y="306" width="99" height="7" />
+      </g>
+
+      {/* Pot highlights */}
+      <g fill="#C85D5D">
+        <rect x="85" y="262" width="24" height="24" />
+        <rect x="85" y="262" width="15" height="15" fill="#D36B6A" />
+        <rect x="116" y="294" width="8" height="8" />
+      </g>
+
+      {/* Vertical pixel shadows */}
+      <g fill="#8D292B">
+        <rect x="92" y="245" width="7" height="34" />
+        <rect x="163" y="245" width="7" height="63" />
+        <rect x="177" y="255" width="8" height="52" />
+      </g>
+    </svg>
   </div>
 );
 
 interface RoomTitlePillProps {
   title: string;
   icon: React.ReactNode;
+  position?: 'top' | 'bottom';
 }
 
-export const RoomTitlePill: React.FC<RoomTitlePillProps> = ({ title, icon }) => (
-  <div className="pointer-events-none absolute bottom-2 left-1/2 -translate-x-1/2 z-30 flex items-center gap-1.5 whitespace-nowrap rounded-full border-2 border-stone-900 bg-[#fffaf0] px-3 py-0.5 shadow-[0_2px_0_#1c1917]">
+export const RoomTitlePill: React.FC<RoomTitlePillProps> = ({
+  title,
+  icon,
+  position = 'bottom',
+}) => (
+  <div
+    className={`pointer-events-none absolute left-1/2 -translate-x-1/2 z-30 flex items-center gap-1.5 whitespace-nowrap rounded-full border-2 border-stone-900 bg-[#fffaf0] px-3 py-0.5 shadow-[0_2px_0_#1c1917] ${
+      position === 'top' ? 'top-2' : 'bottom-2'
+    }`}
+  >
     <span className="flex items-center text-stone-800">{icon}</span>
     <span className="font-display text-[11px] font-bold tracking-tight text-stone-900">
       {title}

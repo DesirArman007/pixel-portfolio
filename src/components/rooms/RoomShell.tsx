@@ -1,6 +1,6 @@
 import React from 'react';
 import type { RoomId } from '../../data/portfolioData';
-import { CornerPlant, RoomSconce, RoomTitlePill } from './RoomPrimitives';
+import { CornerPlant, RoomTitlePill } from './RoomPrimitives';
 
 interface RoomShellProps {
   id: Exclude<RoomId, 'corkboard'>;
@@ -48,9 +48,6 @@ export const RoomShell: React.FC<RoomShellProps> = ({
           : 'hover:ring-2 hover:ring-amber-300/90 shadow-[0_6px_0_rgba(28,25,23,0.45)]'
       }`}
     >
-      {/* Top warm sconce lamp */}
-      <RoomSconce />
-
       {/* Doorway cutout facing the central hallway */}
       <div
         style={{ left: `${doorOffsetPercent}%` }}
@@ -62,14 +59,18 @@ export const RoomShell: React.FC<RoomShellProps> = ({
       {/* Room Interior */}
       <div
         className={`relative h-full w-full overflow-hidden ${
-          noPadding ? '' : 'p-3 pb-8'
+          noPadding ? '' : doorPosition === 'bottom' ? 'p-3 pt-8' : 'p-3 pb-8'
         }`}
       >
         {children}
       </div>
 
-      {/* Bottom-center Room Title Pill */}
-      <RoomTitlePill title={title} icon={icon} />
+      {/* Room Title Pill (top for top-row rooms, bottom for bottom-row rooms) */}
+      <RoomTitlePill
+        title={title}
+        icon={icon}
+        position={doorPosition === 'bottom' ? 'top' : 'bottom'}
+      />
     </div>
   );
 };

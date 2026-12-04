@@ -67,25 +67,25 @@ export const IntroCafeRoom: React.FC = () => {
 
         {/* Center Chalkboard */}
         <g>
-          <rect x="58" y="16" width="96" height="44" rx="3" fill="#8b522a" stroke="#231812" strokeWidth="2" />
-          <rect x="63" y="21" width="86" height="34" rx="1" fill="#29302c" stroke="#1c1917" strokeWidth="1.5" />
+          <rect x="62" y="25" width="96" height="40" rx="3" fill="#8b522a" stroke="#231812" strokeWidth="2" />
+          <rect x="67" y="29" width="86" height="32" rx="1" fill="#29302c" stroke="#1c1917" strokeWidth="1.5" />
           <text
-            x="106"
-            y="35"
+            x="110"
+            y="43"
             textAnchor="middle"
             fill="#fef3c7"
-            fontSize="8.5"
+            fontSize="8"
             fontWeight="700"
             fontFamily="Fredoka, sans-serif"
           >
             Let&apos;s build
           </text>
           <text
-            x="106"
-            y="47"
+            x="110"
+            y="54"
             textAnchor="middle"
             fill="#fef3c7"
-            fontSize="8.5"
+            fontSize="8"
             fontWeight="700"
             fontFamily="Fredoka, sans-serif"
           >

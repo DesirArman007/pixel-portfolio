@@ -58,10 +58,11 @@ export const Floorplan: React.FC<FloorplanProps> = ({
   }, []);
 
   return (
-    <div ref={containerRef} className="mx-auto w-full max-w-[1120px] px-2 sm:px-0 py-3">
+    <div className="mx-auto w-full max-w-[1160px] px-2 sm:px-0 py-3">
       {/* Lush green garden frame around the studio */}
       <div className="rounded-2xl border-4 border-stone-900 bg-[#3a6b2c] p-2 sm:p-2.5 shadow-[0_14px_40px_rgba(0,0,0,0.5)]">
         <div
+          ref={containerRef}
           style={{
             height: FLOOR_HEIGHT * scale,
           }}
@@ -77,10 +78,10 @@ export const Floorplan: React.FC<FloorplanProps> = ({
             className="relative bg-wood-floor"
           >
             {/* Central hallway glowing lanterns */}
-            <HallwayLantern left={272} top={298} />
-            <HallwayLantern left={365} top={298} />
-            <HallwayLantern left={630} top={298} />
-            <HallwayLantern left={748} top={298} />
+            <HallwayLantern left={325} top={298} />
+            <HallwayLantern left={415} top={298} />
+            <HallwayLantern left={645} top={298} />
+            <HallwayLantern left={755} top={298} />
 
             {/* Room 1: Coffee & Intro */}
             <RoomShell
@@ -93,7 +94,7 @@ export const Floorplan: React.FC<FloorplanProps> = ({
               isActive={nearbyRoom?.id === 'intro'}
               noPadding
               onInspect={onInspect}
-              style={{ left: 20, top: 20, width: 240, height: 245 }}
+              style={{ left: 36, top: 20, width: 274, height: 245 }}
             >
               <IntroCafeRoom />
             </RoomShell>
@@ -108,7 +109,7 @@ export const Floorplan: React.FC<FloorplanProps> = ({
               doorOffsetPercent={50}
               isActive={nearbyRoom?.id === 'projects'}
               onInspect={onInspect}
-              style={{ left: 285, top: 20, width: 410, height: 245 }}
+              style={{ left: 332, top: 20, width: 380, height: 245 }}
             >
               <ProjectsRoom onOpenSection={onInspect} />
             </RoomShell>
@@ -123,7 +124,7 @@ export const Floorplan: React.FC<FloorplanProps> = ({
               doorOffsetPercent={50}
               isActive={nearbyRoom?.id === 'skills'}
               onInspect={onInspect}
-              style={{ left: 720, top: 20, width: 380, height: 245 }}
+              style={{ left: 734, top: 20, width: 350, height: 245 }}
             >
               <TechLabRoom />
             </RoomShell>
@@ -138,7 +139,7 @@ export const Floorplan: React.FC<FloorplanProps> = ({
               doorOffsetPercent={50}
               isActive={nearbyRoom?.id === 'experiments'}
               onInspect={onInspect}
-              style={{ left: 20, top: 335, width: 240, height: 225 }}
+              style={{ left: 36, top: 335, width: 256, height: 225 }}
             >
               <SideQuestsRoom />
             </RoomShell>
@@ -153,7 +154,7 @@ export const Floorplan: React.FC<FloorplanProps> = ({
               doorOffsetPercent={50}
               isActive={nearbyRoom?.id === 'experience'}
               onInspect={onInspect}
-              style={{ left: 285, top: 335, width: 450, height: 225 }}
+              style={{ left: 314, top: 335, width: 424, height: 225 }}
             >
               <ExperienceRoom />
             </RoomShell>
@@ -168,7 +169,7 @@ export const Floorplan: React.FC<FloorplanProps> = ({
               doorOffsetPercent={50}
               isActive={nearbyRoom?.id === 'contact'}
               onInspect={onInspect}
-              style={{ left: 760, top: 335, width: 340, height: 225 }}
+              style={{ left: 760, top: 335, width: 324, height: 225 }}
             >
               <ContactRoom />
             </RoomShell>

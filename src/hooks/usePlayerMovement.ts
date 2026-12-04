@@ -24,38 +24,38 @@ export const ROOM_ZONES: RoomZone[] = [
   {
     id: 'intro',
     label: 'Coffee & Intro',
-    bounds: { x: 20, y: 20, w: 240, h: 245 },
-    hotspot: { x: 140, y: 145, radius: 95 },
+    bounds: { x: 36, y: 20, w: 274, h: 245 },
+    hotspot: { x: 173, y: 145, radius: 105 },
   },
   {
     id: 'projects',
     label: 'Command Center',
-    bounds: { x: 285, y: 20, w: 410, h: 245 },
-    hotspot: { x: 490, y: 145, radius: 120 },
+    bounds: { x: 332, y: 20, w: 380, h: 245 },
+    hotspot: { x: 522, y: 145, radius: 120 },
   },
   {
     id: 'skills',
     label: 'The Tech Lab',
-    bounds: { x: 720, y: 20, w: 380, h: 245 },
-    hotspot: { x: 910, y: 145, radius: 115 },
+    bounds: { x: 734, y: 20, w: 350, h: 245 },
+    hotspot: { x: 909, y: 145, radius: 115 },
   },
   {
     id: 'experiments',
     label: 'Side Quests Nook',
-    bounds: { x: 20, y: 335, w: 240, h: 225 },
-    hotspot: { x: 140, y: 450, radius: 95 },
+    bounds: { x: 36, y: 335, w: 256, h: 225 },
+    hotspot: { x: 164, y: 450, radius: 100 },
   },
   {
     id: 'experience',
     label: 'The Timeline Room',
-    bounds: { x: 285, y: 335, w: 450, h: 225 },
-    hotspot: { x: 510, y: 450, radius: 125 },
+    bounds: { x: 314, y: 335, w: 424, h: 225 },
+    hotspot: { x: 526, y: 450, radius: 125 },
   },
   {
     id: 'contact',
     label: 'Comms Booth',
-    bounds: { x: 760, y: 335, w: 340, h: 225 },
-    hotspot: { x: 930, y: 450, radius: 110 },
+    bounds: { x: 760, y: 335, w: 324, h: 225 },
+    hotspot: { x: 922, y: 450, radius: 110 },
   },
 ];
 
@@ -67,37 +67,37 @@ const WALL_COLLIDERS: Rect[] = [
   { x: 0, y: 0, w: 16, h: FLOOR_HEIGHT },
   { x: FLOOR_WIDTH - 16, y: 0, w: 16, h: FLOOR_HEIGHT },
 
-  // Room 1 (Intro): x 20..260, y 20..265, door at x 105..175
-  { x: 20, y: 257, w: 85, h: 10 },
-  { x: 175, y: 257, w: 85, h: 10 },
-  { x: 256, y: 20, w: 10, h: 245 },
+  // Room 1 (Intro): x 36..310, y 20..265, door at x 138..208
+  { x: 36, y: 257, w: 102, h: 10 },
+  { x: 208, y: 257, w: 102, h: 10 },
+  { x: 306, y: 20, w: 10, h: 245 },
 
-  // Room 2 (Projects): x 285..695, y 20..265, door at x 450..530
-  { x: 281, y: 20, w: 10, h: 245 },
-  { x: 285, y: 257, w: 165, h: 10 },
-  { x: 530, y: 257, w: 165, h: 10 },
-  { x: 691, y: 20, w: 10, h: 245 },
+  // Room 2 (Projects): x 332..712, y 20..265, door at x 487..557
+  { x: 328, y: 20, w: 10, h: 245 },
+  { x: 332, y: 257, w: 155, h: 10 },
+  { x: 557, y: 257, w: 155, h: 10 },
+  { x: 708, y: 20, w: 10, h: 245 },
 
-  // Room 3 (Skills): x 720..1100, y 20..265, door at x 870..950
-  { x: 716, y: 20, w: 10, h: 245 },
-  { x: 720, y: 257, w: 150, h: 10 },
-  { x: 950, y: 257, w: 150, h: 10 },
+  // Room 3 (Skills): x 734..1084, y 20..265, door at x 874..944
+  { x: 730, y: 20, w: 10, h: 245 },
+  { x: 734, y: 257, w: 140, h: 10 },
+  { x: 944, y: 257, w: 140, h: 10 },
 
-  // Room 4 (Experiments): x 20..260, y 335..560, door at x 105..175
-  { x: 20, y: 333, w: 85, h: 10 },
-  { x: 175, y: 333, w: 85, h: 10 },
-  { x: 256, y: 335, w: 10, h: 225 },
+  // Room 4 (Experiments): x 36..292, y 335..560, door at x 129..199
+  { x: 36, y: 333, w: 93, h: 10 },
+  { x: 199, y: 333, w: 93, h: 10 },
+  { x: 288, y: 335, w: 10, h: 225 },
 
-  // Room 5 (Experience): x 285..735, y 335..560, door at x 470..550
-  { x: 281, y: 335, w: 10, h: 225 },
-  { x: 285, y: 333, w: 185, h: 10 },
-  { x: 550, y: 333, w: 185, h: 10 },
-  { x: 731, y: 335, w: 10, h: 225 },
+  // Room 5 (Experience): x 314..738, y 335..560, door at x 491..561
+  { x: 310, y: 335, w: 10, h: 225 },
+  { x: 314, y: 333, w: 177, h: 10 },
+  { x: 561, y: 333, w: 177, h: 10 },
+  { x: 734, y: 335, w: 10, h: 225 },
 
-  // Room 6 (Contact): x 760..1100, y 335..560, door at x 890..970
+  // Room 6 (Contact): x 760..1084, y 335..560, door at x 887..957
   { x: 756, y: 335, w: 10, h: 225 },
-  { x: 760, y: 333, w: 130, h: 10 },
-  { x: 970, y: 333, w: 130, h: 10 },
+  { x: 760, y: 333, w: 127, h: 10 },
+  { x: 957, y: 333, w: 127, h: 10 },
 ];
 
 function intersects(a: Rect, b: Rect): boolean {
