@@ -1,7 +1,10 @@
 import React from 'react';
 import { PORTFOLIO_DATA, type RoomId } from '../data/portfolioData';
+import { SEASONS, type SeasonKey } from '../data/seasons';
 
 interface HeaderWallProps {
+  season: SeasonKey;
+  onSeasonChange: (season: SeasonKey) => void;
   onOpenSection: (id: RoomId) => void;
 }
 
@@ -25,7 +28,11 @@ function ShelfPlants({ count = 3 }: { count?: number }) {
   );
 }
 
-export const HeaderWall: React.FC<HeaderWallProps> = ({ onOpenSection }) => {
+export const HeaderWall: React.FC<HeaderWallProps> = ({
+  season,
+  onSeasonChange,
+  onOpenSection,
+}) => {
   return (
     <header className="relative w-full bg-brick-wall border-b-4 border-stone-900 px-4 py-4 sm:px-6">
       {/* Top string lights */}
@@ -103,6 +110,29 @@ export const HeaderWall: React.FC<HeaderWallProps> = ({ onOpenSection }) => {
               Full-Stack Craft
             </span>
           </div>
+        </div>
+      </div>
+
+      {/* Season Switcher */}
+      <div className="mx-auto mt-3 flex max-w-[1120px] justify-center">
+        <div className="flex flex-wrap items-center justify-center gap-1 rounded-full border-2 border-stone-900 bg-[#fffaf0]/95 px-2.5 py-1 shadow-[2px_2px_0_#1c1917]">
+          <span className="px-1.5 font-pixel text-[9px] font-bold text-stone-700">
+            Season (Auto):
+          </span>
+          {SEASONS.map((s) => (
+            <button
+              key={s.key}
+              type="button"
+              onClick={() => onSeasonChange(s.key)}
+              className={`rounded-full px-2 py-0.5 font-pixel text-[9px] font-bold transition cursor-pointer ${
+                season === s.key
+                  ? 'border border-stone-900 bg-amber-300 text-stone-900 shadow-[1px_1px_0_#1c1917]'
+                  : 'text-stone-700 hover:bg-stone-200/70'
+              }`}
+            >
+              {s.emoji} {s.label}
+            </button>
+          ))}
         </div>
       </div>
     </header>
