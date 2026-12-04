@@ -18,6 +18,7 @@ export function App() {
 
   const {
     pos,
+    jumpHeight,
     isMoving,
     direction,
     nearbyRoom,
@@ -39,6 +40,7 @@ export function App() {
         <main className="flex-1">
           <Floorplan
             playerPos={pos}
+            jumpHeight={jumpHeight}
             isMoving={isMoving}
             direction={direction}
             nearbyRoom={nearbyRoom}

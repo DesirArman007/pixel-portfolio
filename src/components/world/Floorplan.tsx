@@ -27,6 +27,7 @@ import { ContactRoom } from '../rooms/ContactRoom';
 
 interface FloorplanProps {
   playerPos: { x: number; y: number };
+  jumpHeight: number;
   isMoving: boolean;
   direction: Direction;
   nearbyRoom: RoomZone | null;
@@ -35,6 +36,7 @@ interface FloorplanProps {
 
 export const Floorplan: React.FC<FloorplanProps> = ({
   playerPos,
+  jumpHeight,
   isMoving,
   direction,
   nearbyRoom,
@@ -209,6 +211,7 @@ export const Floorplan: React.FC<FloorplanProps> = ({
             <Player
               x={playerPos.x}
               y={playerPos.y}
+              jumpHeight={jumpHeight}
               isMoving={isMoving}
               direction={direction}
               nearbyRoom={nearbyRoom}

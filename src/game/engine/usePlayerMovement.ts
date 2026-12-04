@@ -7,6 +7,10 @@ import {
 } from '../config/worldConfig';
 import { collidesWithWalls, findNearestHotspot } from './collision';
 
+export const PLAYER_SPEED_DEFAULT = 240;
+const JUMP_VELOCITY = 290;
+const GRAVITY = 1200;
+
 export type Direction = 'up' | 'down' | 'left' | 'right';
 
 interface UsePlayerMovementOptions {
@@ -16,6 +20,7 @@ interface UsePlayerMovementOptions {
 
 export function usePlayerMovement({ paused, onInspect }: UsePlayerMovementOptions) {
   const [pos, setPos] = useState({ x: 490, y: 298 });
+  const [jumpHeight, setJumpHeight] = useState(0);
   const [isMoving, setIsMoving] = useState(false);
   const [direction, setDirection] = useState<Direction>('down');
   const [nearbyRoom, setNearbyRoom] = useState<RoomZone | null>(null);
@@ -25,8 +30,18 @@ export function usePlayerMovement({ paused, onInspect }: UsePlayerMovementOption
   const posRef = useRef(pos);
   posRef.current = pos;
 
+  const jumpZRef = useRef(0);
+  const jumpVelRef = useRef(0);
+
   const nearbyRoomRef = useRef(nearbyRoom);
   nearbyRoomRef.current = nearbyRoom;
+
+  const triggerJump = useCallback(() => {
+    if (paused) return;
+    if (jumpZRef.current <= 0.5) {
+      jumpVelRef.current = JUMP_VELOCITY;
+    }
+  }, [paused]);
 
   const updateRoomAwareness = useCallback((x: number, y: number) => {
     const inside = ROOM_ZONES.find(
@@ -80,6 +95,13 @@ export function usePlayerMovement({ paused, onInspect }: UsePlayerMovementOption
         keysRef.current.add(key);
       }
 
+      if (e.code === 'Space' && !paused) {
+        e.preventDefault();
+        if (jumpZRef.current <= 0.5) {
+          jumpVelRef.current = JUMP_VELOCITY;
+        }
+      }
+
       if ((key === 'e' || key === 'enter') && !paused && nearbyRoomRef.current) {
         e.preventDefault();
         onInspect(nearbyRoomRef.current.id);
@@ -113,6 +135,17 @@ export function usePlayerMovement({ paused, onInspect }: UsePlayerMovementOption
       lastTime = now;
 
       if (!paused) {
+        // Jump physics
+        if (jumpZRef.current > 0 || jumpVelRef.current > 0) {
+          jumpZRef.current += jumpVelRef.current * dt;
+          jumpVelRef.current -= GRAVITY * dt;
+          if (jumpZRef.current <= 0) {
+            jumpZRef.current = 0;
+            jumpVelRef.current = 0;
+          }
+          setJumpHeight(jumpZRef.current);
+        }
+
         const keys = keysRef.current;
         let vx = 0;
         let vy = 0;
@@ -168,11 +201,13 @@ export function usePlayerMovement({ paused, onInspect }: UsePlayerMovementOption
 
   return {
     pos,
+    jumpHeight,
     isMoving,
     direction,
     nearbyRoom,
     currentRoomLabel,
     teleportToRoom,
+    triggerJump,
     setVirtualKey,
   };
 }

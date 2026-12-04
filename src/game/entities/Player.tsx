@@ -9,6 +9,7 @@ type AnimPhase = 'idle' | 'transition' | 'walk';
 interface PlayerProps {
   x: number;
   y: number;
+  jumpHeight?: number;
   isMoving: boolean;
   direction: Direction;
   nearbyRoom: { id: Exclude<RoomId, 'corkboard'>; label: string } | null;
@@ -18,6 +19,7 @@ interface PlayerProps {
 export const Player: React.FC<PlayerProps> = ({
   x,
   y,
+  jumpHeight = 0,
   isMoving,
   direction,
   nearbyRoom,
@@ -74,14 +76,22 @@ export const Player: React.FC<PlayerProps> = ({
 
       {/* Animated Sprite + Ground Shadow */}
       <div className="relative flex flex-col items-center">
-        <div className="absolute -bottom-0.5 h-2.5 w-8 rounded-full bg-stone-950/35" />
-        <AnimatedSprite
-          sheet={activeSheet}
-          flipX={flipX}
-          scale={0.9}
-          loop={phase !== 'transition'}
-          onComplete={phase === 'transition' ? handleTransitionComplete : undefined}
+        <div
+          style={{
+            transform: `scale(${Math.max(0.55, 1 - jumpHeight / 70)})`,
+            opacity: Math.max(0.18, 0.35 - jumpHeight / 150),
+          }}
+          className="absolute -bottom-0.5 h-2.5 w-8 rounded-full bg-stone-950"
         />
+        <div style={{ transform: `translateY(-${jumpHeight}px)` }}>
+          <AnimatedSprite
+            sheet={activeSheet}
+            flipX={flipX}
+            scale={0.9}
+            loop={phase !== 'transition'}
+            onComplete={phase === 'transition' ? handleTransitionComplete : undefined}
+          />
+        </div>
       </div>
     </div>
   );
