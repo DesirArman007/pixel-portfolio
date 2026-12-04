@@ -15,7 +15,7 @@ import {
   Terminal,
   X,
 } from 'lucide-react';
-import { PORTFOLIO_DATA, type RoomId } from '../data/portfolioData';
+import { PORTFOLIO_DATA, type RoomId } from '../../data/portfolioData';
 
 interface InspectModalProps {
   activeRoom: RoomId | null;

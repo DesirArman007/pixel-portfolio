@@ -1,12 +1,12 @@
 import { useCallback, useState } from 'react';
 import type { RoomId } from './data/portfolioData';
-import { getSeasonFromMonth, type SeasonKey } from './data/seasons';
-import { usePlayerMovement } from './hooks/usePlayerMovement';
-import { HeaderWall } from './components/HeaderWall';
-import { Floorplan } from './components/Floorplan';
-import GrassBackground from './components/GrassBackground';
-import { InspectModal } from './components/InspectModal';
-import { FooterHud } from './components/FooterHud';
+import { getSeasonFromMonth, type SeasonKey } from './game/config/seasons';
+import { usePlayerMovement } from './game/engine/usePlayerMovement';
+import { HeaderWall } from './components/world/HeaderWall';
+import { Floorplan } from './components/world/Floorplan';
+import GrassBackground from './components/world/GrassBackground';
+import { InspectModal } from './components/ui/InspectModal';
+import { FooterHud } from './components/world/FooterHud';
 
 export function App() {
   const [activeRoom, setActiveRoom] = useState<RoomId | null>(null);

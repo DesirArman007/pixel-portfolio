@@ -9,7 +9,7 @@ import {
   Linkedin,
   Mail,
 } from 'lucide-react';
-import { PORTFOLIO_DATA, type RoomId } from '../data/portfolioData';
+import { PORTFOLIO_DATA, type RoomId } from '../../data/portfolioData';
 
 interface FooterHudProps {
   onInspect: (id: RoomId) => void;

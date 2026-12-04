@@ -7,22 +7,23 @@ import {
   Star,
   Zap,
 } from 'lucide-react';
-import type { RoomId } from '../data/portfolioData';
+import type { RoomId } from '../../data/portfolioData';
 import {
   FLOOR_HEIGHT,
   FLOOR_WIDTH,
-  type Direction,
+  ROOM_BY_ID,
   type RoomZone,
-} from '../hooks/usePlayerMovement';
-import { Player } from './Player';
-import { RoomShell } from './rooms/RoomShell';
-import { HallwayLantern } from './rooms/RoomPrimitives';
-import { IntroCafeRoom } from './rooms/IntroCafeRoom';
-import { ProjectsRoom } from './rooms/ProjectsRoom';
-import { TechLabRoom } from './rooms/TechLabRoom';
-import { SideQuestsRoom } from './rooms/SideQuestsRoom';
-import { ExperienceRoom } from './rooms/ExperienceRoom';
-import { ContactRoom } from './rooms/ContactRoom';
+} from '../../game/config/worldConfig';
+import type { Direction } from '../../game/engine/usePlayerMovement';
+import { Player } from '../../game/entities/Player';
+import { RoomShell } from '../rooms/RoomShell';
+import { HallwayLantern } from '../rooms/RoomPrimitives';
+import { IntroCafeRoom } from '../rooms/IntroCafeRoom';
+import { ProjectsRoom } from '../rooms/ProjectsRoom';
+import { TechLabRoom } from '../rooms/TechLabRoom';
+import { SideQuestsRoom } from '../rooms/SideQuestsRoom';
+import { ExperienceRoom } from '../rooms/ExperienceRoom';
+import { ContactRoom } from '../rooms/ContactRoom';
 
 interface FloorplanProps {
   playerPos: { x: number; y: number };
@@ -94,7 +95,12 @@ export const Floorplan: React.FC<FloorplanProps> = ({
               isActive={nearbyRoom?.id === 'intro'}
               noPadding
               onInspect={onInspect}
-              style={{ left: 36, top: 20, width: 274, height: 245 }}
+              style={{
+                left: ROOM_BY_ID.intro.bounds.x,
+                top: ROOM_BY_ID.intro.bounds.y,
+                width: ROOM_BY_ID.intro.bounds.w,
+                height: ROOM_BY_ID.intro.bounds.h,
+              }}
             >
               <IntroCafeRoom />
             </RoomShell>
@@ -109,7 +115,12 @@ export const Floorplan: React.FC<FloorplanProps> = ({
               doorOffsetPercent={50}
               isActive={nearbyRoom?.id === 'projects'}
               onInspect={onInspect}
-              style={{ left: 332, top: 20, width: 380, height: 245 }}
+              style={{
+                left: ROOM_BY_ID.projects.bounds.x,
+                top: ROOM_BY_ID.projects.bounds.y,
+                width: ROOM_BY_ID.projects.bounds.w,
+                height: ROOM_BY_ID.projects.bounds.h,
+              }}
             >
               <ProjectsRoom onOpenSection={onInspect} />
             </RoomShell>
@@ -124,7 +135,12 @@ export const Floorplan: React.FC<FloorplanProps> = ({
               doorOffsetPercent={50}
               isActive={nearbyRoom?.id === 'skills'}
               onInspect={onInspect}
-              style={{ left: 734, top: 20, width: 350, height: 245 }}
+              style={{
+                left: ROOM_BY_ID.skills.bounds.x,
+                top: ROOM_BY_ID.skills.bounds.y,
+                width: ROOM_BY_ID.skills.bounds.w,
+                height: ROOM_BY_ID.skills.bounds.h,
+              }}
             >
               <TechLabRoom />
             </RoomShell>
@@ -139,7 +155,12 @@ export const Floorplan: React.FC<FloorplanProps> = ({
               doorOffsetPercent={50}
               isActive={nearbyRoom?.id === 'experiments'}
               onInspect={onInspect}
-              style={{ left: 36, top: 335, width: 256, height: 225 }}
+              style={{
+                left: ROOM_BY_ID.experiments.bounds.x,
+                top: ROOM_BY_ID.experiments.bounds.y,
+                width: ROOM_BY_ID.experiments.bounds.w,
+                height: ROOM_BY_ID.experiments.bounds.h,
+              }}
             >
               <SideQuestsRoom />
             </RoomShell>
@@ -154,7 +175,12 @@ export const Floorplan: React.FC<FloorplanProps> = ({
               doorOffsetPercent={50}
               isActive={nearbyRoom?.id === 'experience'}
               onInspect={onInspect}
-              style={{ left: 314, top: 335, width: 424, height: 225 }}
+              style={{
+                left: ROOM_BY_ID.experience.bounds.x,
+                top: ROOM_BY_ID.experience.bounds.y,
+                width: ROOM_BY_ID.experience.bounds.w,
+                height: ROOM_BY_ID.experience.bounds.h,
+              }}
             >
               <ExperienceRoom />
             </RoomShell>
@@ -169,7 +195,12 @@ export const Floorplan: React.FC<FloorplanProps> = ({
               doorOffsetPercent={50}
               isActive={nearbyRoom?.id === 'contact'}
               onInspect={onInspect}
-              style={{ left: 760, top: 335, width: 324, height: 225 }}
+              style={{
+                left: ROOM_BY_ID.contact.bounds.x,
+                top: ROOM_BY_ID.contact.bounds.y,
+                width: ROOM_BY_ID.contact.bounds.w,
+                height: ROOM_BY_ID.contact.bounds.h,
+              }}
             >
               <ContactRoom />
             </RoomShell>

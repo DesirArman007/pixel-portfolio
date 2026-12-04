@@ -1,6 +1,7 @@
 import React from 'react';
-import { PORTFOLIO_DATA, type RoomId } from '../data/portfolioData';
-import { SEASONS, type SeasonKey } from '../data/seasons';
+import { PORTFOLIO_DATA, type RoomId } from '../../data/portfolioData';
+import { SEASONS, type SeasonKey } from '../../game/config/seasons';
+import { PLAYER_SPRITES } from '../../game/sprites/spriteSheets';
 
 interface HeaderWallProps {
   season: SeasonKey;
@@ -55,8 +56,19 @@ export const HeaderWall: React.FC<HeaderWallProps> = ({
             onClick={() => onOpenSection('intro')}
             className="group flex flex-col items-center gap-1.5 rounded-xl bg-stone-900/25 px-3 py-2 transition hover:bg-stone-900/40 cursor-pointer"
           >
-            <div className="flex h-11 w-11 items-center justify-center rounded-xl border-2 border-stone-900 bg-amber-400 shadow-[3px_3px_0_#1c1917] transition group-hover:-translate-y-0.5">
-              <span className="font-pixel text-lg font-bold text-stone-900">A</span>
+            <div className="flex h-12 w-12 items-center justify-center overflow-hidden rounded-xl border-2 border-stone-900 bg-amber-400 shadow-[3px_3px_0_#1c1917] transition group-hover:-translate-y-0.5">
+              <div
+                style={{
+                  width: PLAYER_SPRITES.idle.frameWidth,
+                  height: PLAYER_SPRITES.idle.frameHeight,
+                  backgroundImage: `url("${PLAYER_SPRITES.idle.url}")`,
+                  backgroundPosition: '0px 0px',
+                  backgroundSize: `${PLAYER_SPRITES.idle.cols * PLAYER_SPRITES.idle.frameWidth}px ${PLAYER_SPRITES.idle.frameHeight}px`,
+                  backgroundRepeat: 'no-repeat',
+                  imageRendering: 'pixelated',
+                  transform: 'scale(0.8)',
+                }}
+              />
             </div>
             <span className="rounded border border-stone-900 bg-amber-50 px-2 py-0.5 font-pixel text-[10px] text-stone-900 shadow-[2px_2px_0_#1c1917]">
               Abhishek&apos;s Studio

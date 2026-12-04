@@ -1,10 +1,9 @@
 import React, { useEffect, useRef } from 'react';
-import groundTilesUrl from '../16x16 TopDown Nature/4_Seasons_Ground_Tiles.png';
-import treesUrl from '../16x16 TopDown Nature/4_Seasons_Trees.png';
-import { SEASONS, type SeasonKey } from '../data/seasons';
+import { SEASONS, type SeasonKey } from '../../game/config/seasons';
+import { PPU } from '../../game/config/worldConfig';
+import { NATURE_TILES } from '../../game/sprites/spriteSheets';
 import './GrassBackground.css';
 
-const PPU = 16; // Pixels Per Unit = 16x16
 const GROUND_SCALE = 3; // 48px per 16x16 ground tile
 const TILE_PX = PPU * GROUND_SCALE;
 const TREE_SCALE = 2; // 64x96px per 32x48 (2x3 PPU) tree sprite
@@ -171,8 +170,8 @@ export default function GrassBackground({ season, children }: GrassBackgroundPro
 
     groundImg.onload = onAssetLoad;
     treesImg.onload = onAssetLoad;
-    groundImg.src = groundTilesUrl;
-    treesImg.src = treesUrl;
+    groundImg.src = NATURE_TILES.groundTilesUrl;
+    treesImg.src = NATURE_TILES.treesUrl;
 
     const observer = new ResizeObserver(renderScene);
     observer.observe(worldEl);
