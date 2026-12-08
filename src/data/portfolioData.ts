@@ -89,14 +89,14 @@ export const PORTFOLIO_DATA = {
     dialogueLeft: 'So, backend or DevOps?',
     dialogueRight: 'Both. From APIs to Terraform.',
     bio: [
-      'I am a Backend & DevOps Engineer focused on designing scalable REST APIs, multi-role marketplace platforms, and automated cloud deployment pipelines.',
-      'From structuring 20+ table relational schemas with Redis caching to provisioning Azure infrastructure via Terraform and Kubernetes, I enjoy owning systems from local development to production.',
+      "I enjoy building things end to end, from designing backend APIs and databases to deploying and managing applications in the cloud.",
+      "I work mainly with Node.js, Go, and modern web technologies, while exploring Docker, Kubernetes, and infrastructure automation. I also enjoy contributing to open source, learning how things work under the hood, and solving problems along the way.",
     ],
     facts: [
       { label: 'Focus', value: 'Backend Architecture, Cloud & DevOps' },
       { label: 'Core Stack', value: 'Node.js / Go + Postgres + Docker / K8s' },
-      { label: 'Fuel', value: 'Filter Coffee & Late-Night Deploys' },
-      { label: 'Superpower', value: 'Turning manual ops into zero-touch pipelines' },
+      { label: 'Fuel', value: 'Coffee & Late-Night Deploys' },
+      { label: 'Superpower', value: 'Learning fast, building things, and figuring out the hard parts' },
     ],
   },
 

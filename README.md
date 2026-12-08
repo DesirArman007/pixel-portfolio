@@ -6,16 +6,16 @@ An interactive, top-down 2D virtual studio portfolio built with **React**, **Typ
 
 - **Animated Pixel Character**: Custom spritesheet-driven character with 10-frame idle, 2-frame idle-to-walk transition, and 24-frame walk cycle (`WASD` / Arrow keys + directional flipping), `Space` to jump, and `J` / `F` to fire a glowing blue energy blast.
 - **Walkable 2D Floorplan**: 60fps `requestAnimationFrame` movement with AABB wall & doorway collision detection and proximity `[E] Inspect` prompts.
-- **Dynamic 4-Season Nature World (`PPU = 16`)**: `16×16` ground tiles and seasonal trees rendered on a pixel-crisp canvas around the studio, automatically matched to the current month (`Spring`, `Summer`, `Autumn`, `Winter`) with a manual season switcher in the header.
+- **Dynamic 4-Season World (`PPU = 16`)**: `16×16` ground tiles and seasonal trees rendered on a pixel-crisp canvas around the studio, automatically matched to the current month (`Spring`, `Summer`, `Autumn`, `Winter`) via a right-side header dropdown. All 6 rooms, corner plants, studio frame, and café artwork dynamically adapt to the active season via `SeasonContext`.
 - **Mobile-Friendly Controls**: Responsive floorplan scaling, tap-to-inspect rooms, and an on-screen touch D-pad on smaller screens.
-- **One-Click Resume Download**: Serves your PDF resume directly from `/resume.pdf` via the footer dock and Comms Booth / Notice Board modals.
+- **One-Click Resume Download**: Serves your PDF resume from `public/resume.pdf` using `import.meta.env.BASE_URL` via the footer dock and Comms Booth / Notice Board modals. The Vite base path is `/` for deployments hosted at the domain root.
 - **Modular 2D Game Architecture**: Separated `config/`, `engine/`, `sprites/`, and `entities/` layers so new NPCs, pets, or mini-game mechanics can be added cleanly.
 
 ## Studio Rooms
 
 | Zone | Represents |
 | :--- | :--- |
-| **Notice Board** *(Header)* | Availability, core stack, navigation tips, and season switcher |
+| **Notice Board** *(Header)* | Availability, core stack, navigation tips, neon sign, and Season Dropdown |
 | **Coffee & Intro** | About Me, engineering philosophy, and quick facts |
 | **Command Center** | Featured Projects (`GoTechy`, `E-Commerce Infra`, `WorkRaze`, `TAQA`, `Redis Rate Limiter`) & Open Source |
 | **The Tech Lab** | Languages, Backend/Databases, DevOps/Cloud, and AI/Developer Tooling |
@@ -35,7 +35,7 @@ src/
 ├── game/
 │   ├── config/
 │   │   ├── worldConfig.ts   # PPU, floorplan dimensions, room bounds, hotspots & colliders
-│   │   └── seasons.ts       # Season metadata & month-based auto-detection
+│   │   └── seasons.ts       # Season metadata, SeasonContext & month-based auto-detection
 │   ├── engine/
 │   │   ├── collision.ts     # AABB intersection, wall collision & hotspot proximity
 │   │   └── usePlayerMovement.ts
