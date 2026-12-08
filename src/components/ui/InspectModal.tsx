@@ -8,6 +8,7 @@ import {
   ExternalLink,
   FileDown,
   FolderGit2,
+  GraduationCap,
   Github,
   Linkedin,
   Mail,
@@ -302,6 +303,9 @@ export const InspectModal: React.FC<InspectModalProps> = ({ activeRoom, onClose 
 
           {activeRoom === 'experience' && (
             <div className="space-y-4">
+              <h3 className="font-pixel text-[10px] uppercase tracking-wide text-stone-600">
+                Work Experience
+              </h3>
               {PORTFOLIO_DATA.experience.map((exp) => (
                 <div
                   key={`${exp.company}-${exp.period}`}
@@ -329,6 +333,26 @@ export const InspectModal: React.FC<InspectModalProps> = ({ activeRoom, onClose 
                       <li key={b}>{b}</li>
                     ))}
                   </ul>
+                </div>
+              ))}
+
+              <h3 className="pt-2 font-pixel text-[10px] uppercase tracking-wide text-stone-600">
+                Education
+              </h3>
+              {PORTFOLIO_DATA.education.map((education) => (
+                <div
+                  key={`${education.title}-${education.subtitle}`}
+                  className="rounded-xl border-2 border-stone-900 bg-white p-4 shadow-[4px_4px_0_#1c1917]"
+                >
+                  <div className="flex items-center gap-2">
+                    <GraduationCap className="h-4 w-4 text-sky-700" />
+                    <div>
+                      <h3 className="font-display text-base font-bold text-stone-900">
+                        {education.title}
+                      </h3>
+                      <p className="text-xs font-semibold text-sky-800">{education.subtitle}</p>
+                    </div>
+                  </div>
                 </div>
               ))}
             </div>

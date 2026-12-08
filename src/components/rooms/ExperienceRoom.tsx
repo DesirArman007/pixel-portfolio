@@ -1,13 +1,14 @@
 import React from 'react';
 import { CornerPlant, PixelActionButton } from './RoomPrimitives';
+import { PORTFOLIO_DATA } from '../../data/portfolioData';
 
 const TIMELINE_NODES = [
-  {
-    label: 'B.Tech / CS',
-    sub: 'Foundations',
+  ...PORTFOLIO_DATA.education.map((education) => ({
+    label: education.title,
+    sub: education.subtitle,
     image: 'https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f393.svg',
     bg: 'bg-sky-100',
-  },
+  })),
   {
     label: 'Freelance',
     sub: 'TAQA & GoTechy',
@@ -37,7 +38,7 @@ export const ExperienceRoom: React.FC = () => {
         <div className="pointer-events-none absolute left-8 right-8 top-6 h-1 rounded-full bg-emerald-600" />
 
         {TIMELINE_NODES.map((node) => (
-          <div key={node.label} className="relative z-10 flex w-1/4 flex-col items-center text-center">
+          <div key={node.label} className="relative z-10 flex flex-1 flex-col items-center text-center">
             <div
               className={`flex h-12 w-12 items-center justify-center rounded-full border-2 border-stone-900 p-2 shadow-[0_2px_0_#1c1917] ${node.bg}`}
             >

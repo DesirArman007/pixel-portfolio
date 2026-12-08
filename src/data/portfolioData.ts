@@ -33,6 +33,11 @@ export interface ExperienceItem {
   bullets: string[];
 }
 
+export interface EducationItem {
+  title: string;
+  subtitle: string;
+}
+
 export interface ExperimentItem {
   title: string;
   kind: string;
@@ -287,4 +292,11 @@ export const PORTFOLIO_DATA = {
     },
 
   ] as ExperienceItem[],
+
+  education: [
+    {
+      title: 'MCA',
+      subtitle: '2024-26',
+    },
+  ] as EducationItem[],
 };
