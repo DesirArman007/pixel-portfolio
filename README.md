@@ -1,4 +1,4 @@
-# Abhishek's Studio — Interactive 2D Portfolio
+# Interactive 2D Portfolio
 
 An interactive, top-down 2D virtual studio portfolio built with **React**, **TypeScript**, **Vite**, and **Tailwind CSS**. Visitors can walk around the studio floorplan using `WASD` / Arrow keys (or click rooms directly) to explore projects, skills, open-source work, career timeline, and contact details.
 
@@ -58,6 +58,22 @@ src/
 - **Framework**: React 19 + TypeScript + Vite
 - **Styling**: Tailwind CSS v4
 - **Icons**: `lucide-react`
+
+## Fork or Clone
+
+To create your own repository, fork this project on GitHub, then clone your fork. Replace `YOUR-USERNAME` with your GitHub username:
+
+```bash
+git clone https://github.com/YOUR-USERNAME/pixel-portfolio.git
+cd pixel-portfolio
+```
+
+To clone the original repository instead:
+
+```bash
+git clone https://github.com/DesirArman007/pixel-portfolio.git
+cd pixel-portfolio
+```
 
 ## Getting Started
 

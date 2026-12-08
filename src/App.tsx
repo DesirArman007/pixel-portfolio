@@ -1,5 +1,5 @@
 import { useCallback, useState } from 'react';
-import { Monitor } from 'lucide-react';
+import { Github, Monitor } from 'lucide-react';
 import type { RoomId } from './data/portfolioData';
 import { getSeasonFromMonth, SeasonContext, type SeasonKey } from './game/config/seasons';
 import { usePlayerMovement } from './game/engine/usePlayerMovement';
@@ -97,6 +97,15 @@ export function App() {
               >
                 Continue on mobile
               </button>
+              <a
+                href="https://github.com/DesirArman007/pixel-portfolio"
+                target="_blank"
+                rel="noreferrer"
+                className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-xl border-2 border-stone-900 bg-white px-4 py-3 font-pixel text-xs font-bold text-stone-900 shadow-[3px_3px_0_#1c1917] transition hover:-translate-y-0.5 hover:bg-stone-100"
+              >
+                <Github className="h-4 w-4" aria-hidden="true" />
+                View GitHub repository
+              </a>
             </section>
           </div>
         )}

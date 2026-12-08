@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Check, ChevronDown } from 'lucide-react';
+import { Check, ChevronDown, Github } from 'lucide-react';
 import { PORTFOLIO_DATA, type RoomId } from '../../data/portfolioData';
 import { getSeasonFromMonth, SEASONS, type SeasonKey } from '../../game/config/seasons';
 import { PLAYER_SPRITES } from '../../game/sprites/spriteSheets';
@@ -165,70 +165,82 @@ export const HeaderWall: React.FC<HeaderWallProps> = ({
           </div>
 
           {/* Upgraded Season Dropdown on Right Side */}
-          <div ref={dropdownRef} className="relative z-40">
-            <button
-              type="button"
-              onClick={() => setSeasonOpen((prev) => !prev)}
-              aria-expanded={seasonOpen}
-              aria-haspopup="listbox"
-              className="flex items-center gap-2 rounded-xl border-2 border-stone-900 bg-[#fffaf0] px-3 py-1.5 shadow-[3px_3px_0_#1c1917] transition hover:-translate-y-0.5 hover:bg-amber-50 cursor-pointer"
+          <div className="flex items-center gap-2">
+            <a
+              href="https://github.com/DesirArman007/pixel-portfolio"
+              target="_blank"
+              rel="noreferrer"
+              aria-label="View GitHub repository"
+              title="View GitHub repository"
+              className="hidden h-9 w-9 items-center justify-center rounded-xl border-2 border-stone-900 bg-[#fffaf0] text-stone-900 shadow-[3px_3px_0_#1c1917] transition hover:-translate-y-0.5 hover:bg-amber-50 sm:inline-flex"
             >
-              <span className="text-sm leading-none">{activeSeason.emoji}</span>
-              <span className="font-display text-xs font-bold text-stone-900">
-                {activeSeason.label}
-              </span>
-              {season === autoSeason && (
-                <span className="rounded-full border border-emerald-700/30 bg-emerald-100 px-1.5 py-0.2 font-display text-[9px] font-bold text-emerald-800">
-                  Auto
-                </span>
-              )}
-              <ChevronDown
-                className={`h-3.5 w-3.5 text-stone-700 transition-transform ${
-                  seasonOpen ? 'rotate-180' : ''
-                }`}
-              />
-            </button>
-
-            {seasonOpen && (
-              <div
-                role="listbox"
-                aria-label="Select season"
-                className="absolute right-0 mt-2 w-44 overflow-hidden rounded-xl border-2 border-stone-900 bg-[#fffaf0] p-1 shadow-[4px_4px_0_#1c1917]"
+              <Github className="h-4 w-4" aria-hidden="true" />
+            </a>
+            <div ref={dropdownRef} className="relative z-40">
+              <button
+                type="button"
+                onClick={() => setSeasonOpen((prev) => !prev)}
+                aria-expanded={seasonOpen}
+                aria-haspopup="listbox"
+                className="flex items-center gap-2 rounded-xl border-2 border-stone-900 bg-[#fffaf0] px-3 py-1.5 shadow-[3px_3px_0_#1c1917] transition hover:-translate-y-0.5 hover:bg-amber-50 cursor-pointer"
               >
-                {SEASONS.map((s) => {
-                  const isSelected = season === s.key;
-                  const isCurrentMonth = autoSeason === s.key;
-                  return (
-                    <button
-                      key={s.key}
-                      type="button"
-                      role="option"
-                      aria-selected={isSelected}
-                      onClick={() => {
-                        onSeasonChange(s.key);
-                        setSeasonOpen(false);
-                      }}
-                      className={`flex w-full items-center justify-between rounded-lg px-2.5 py-1.5 text-left transition cursor-pointer ${
-                        isSelected
-                          ? 'bg-amber-300 text-stone-950 font-bold'
-                          : 'text-stone-800 hover:bg-amber-100/80'
-                      }`}
-                    >
-                      <span className="flex items-center gap-2 font-display text-xs">
-                        <span>{s.emoji}</span>
-                        <span>{s.label}</span>
-                        {isCurrentMonth && (
-                          <span className="text-[9px] font-semibold text-emerald-700">
-                            (Now)
-                          </span>
-                        )}
-                      </span>
-                      {isSelected && <Check className="h-3.5 w-3.5 text-stone-900" />}
-                    </button>
-                  );
-                })}
-              </div>
-            )}
+                <span className="text-sm leading-none">{activeSeason.emoji}</span>
+                <span className="font-display text-xs font-bold text-stone-900">
+                  {activeSeason.label}
+                </span>
+                {season === autoSeason && (
+                  <span className="rounded-full border border-emerald-700/30 bg-emerald-100 px-1.5 py-0.2 font-display text-[9px] font-bold text-emerald-800">
+                    Auto
+                  </span>
+                )}
+                <ChevronDown
+                  className={`h-3.5 w-3.5 text-stone-700 transition-transform ${
+                    seasonOpen ? 'rotate-180' : ''
+                  }`}
+                />
+              </button>
+
+              {seasonOpen && (
+                <div
+                  role="listbox"
+                  aria-label="Select season"
+                  className="absolute right-0 mt-2 w-44 overflow-hidden rounded-xl border-2 border-stone-900 bg-[#fffaf0] p-1 shadow-[4px_4px_0_#1c1917]"
+                >
+                  {SEASONS.map((s) => {
+                    const isSelected = season === s.key;
+                    const isCurrentMonth = autoSeason === s.key;
+                    return (
+                      <button
+                        key={s.key}
+                        type="button"
+                        role="option"
+                        aria-selected={isSelected}
+                        onClick={() => {
+                          onSeasonChange(s.key);
+                          setSeasonOpen(false);
+                        }}
+                        className={`flex w-full items-center justify-between rounded-lg px-2.5 py-1.5 text-left transition cursor-pointer ${
+                          isSelected
+                            ? 'bg-amber-300 text-stone-950 font-bold'
+                            : 'text-stone-800 hover:bg-amber-100/80'
+                        }`}
+                      >
+                        <span className="flex items-center gap-2 font-display text-xs">
+                          <span>{s.emoji}</span>
+                          <span>{s.label}</span>
+                          {isCurrentMonth && (
+                            <span className="text-[9px] font-semibold text-emerald-700">
+                              (Now)
+                            </span>
+                          )}
+                        </span>
+                        {isSelected && <Check className="h-3.5 w-3.5 text-stone-900" />}
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
+            </div>
           </div>
         </div>
       </div>
