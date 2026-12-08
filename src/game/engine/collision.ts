@@ -1,4 +1,7 @@
 import {
+  PLAYER_COLLIDER_HEIGHT,
+  PLAYER_COLLIDER_OFFSET_Y,
+  PLAYER_COLLIDER_WIDTH,
   PLAYER_SIZE,
   ROOM_ZONES,
   WALL_COLLIDERS,
@@ -27,6 +30,20 @@ export function collidesWithWalls(
     y: y - half,
     w: size,
     h: size,
+  };
+  return colliders.some((wall) => rectsIntersect(entityRect, wall));
+}
+
+export function collidesWithPlayerWalls(
+  x: number,
+  y: number,
+  colliders: Rect[] = WALL_COLLIDERS
+): boolean {
+  const entityRect: Rect = {
+    x: x - PLAYER_COLLIDER_WIDTH / 2,
+    y: y + PLAYER_COLLIDER_OFFSET_Y - PLAYER_COLLIDER_HEIGHT / 2,
+    w: PLAYER_COLLIDER_WIDTH,
+    h: PLAYER_COLLIDER_HEIGHT,
   };
   return colliders.some((wall) => rectsIntersect(entityRect, wall));
 }

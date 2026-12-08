@@ -5,7 +5,11 @@ import {
   ROOM_ZONES,
   type RoomZone,
 } from '../config/worldConfig';
-import { collidesWithWalls, findNearestHotspot } from './collision';
+import {
+  collidesWithPlayerWalls,
+  collidesWithWalls,
+  findNearestHotspot,
+} from './collision';
 
 export const PLAYER_SPEED_DEFAULT = 240;
 const JUMP_VELOCITY = 290;
@@ -30,7 +34,7 @@ interface UsePlayerMovementOptions {
 }
 
 export function usePlayerMovement({ paused, onInspect }: UsePlayerMovementOptions) {
-  const [pos, setPos] = useState({ x: 490, y: 298 });
+  const [pos, setPos] = useState({ x: 522, y: 298 });
   const [jumpHeight, setJumpHeight] = useState(0);
   const [blasts, setBlasts] = useState<EnergyBlastEntity[]>([]);
   const [isMoving, setIsMoving] = useState(false);
@@ -239,10 +243,10 @@ export function usePlayerMovement({ paused, onInspect }: UsePlayerMovementOption
           let nextX = posRef.current.x;
           let nextY = posRef.current.y;
 
-          if (!collidesWithWalls(nextX + stepX, nextY)) {
+          if (!collidesWithPlayerWalls(nextX + stepX, nextY)) {
             nextX += stepX;
           }
-          if (!collidesWithWalls(nextX, nextY + stepY)) {
+          if (!collidesWithPlayerWalls(nextX, nextY + stepY)) {
             nextY += stepY;
           }
 

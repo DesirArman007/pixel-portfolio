@@ -4,6 +4,9 @@ export const PPU = 16; // Pixels Per Unit = 16x16
 export const FLOOR_WIDTH = 1120;
 export const FLOOR_HEIGHT = 580;
 export const PLAYER_SIZE = 28;
+export const PLAYER_COLLIDER_WIDTH = 42;
+export const PLAYER_COLLIDER_HEIGHT = 12;
+export const PLAYER_COLLIDER_OFFSET_Y = 23;
 export const PLAYER_SPEED = 240; // px per second
 
 export interface Rect {
