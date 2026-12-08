@@ -1,4 +1,15 @@
 import React from 'react';
+import { useSeason, type SeasonKey } from '../../game/config/seasons';
+
+const PLANT_PALETTES: Record<
+  SeasonKey,
+  { mid: string; side: string; light: string; dark: string }
+> = {
+  spring: { mid: '#ec4899', side: '#469638', light: '#f9a8d4', dark: '#be185d' },
+  summer: { mid: '#398C2B', side: '#347D27', light: '#56A83C', dark: '#286C25' },
+  autumn: { mid: '#ea580c', side: '#d97706', light: '#fbbf24', dark: '#9a3412' },
+  winter: { mid: '#38bdf8', side: '#0284c7', light: '#e0f2fe', dark: '#0369a1' },
+};
 
 export const RoomSconce: React.FC = () => (
   <div className="pointer-events-none absolute -top-3.5 left-1/2 -translate-x-1/2 z-30 flex flex-col items-center">
@@ -9,72 +20,76 @@ export const RoomSconce: React.FC = () => (
   </div>
 );
 
-export const CornerPlant: React.FC<{ className?: string }> = ({ className = '' }) => (
-  <div className={`pointer-events-none z-10 ${className}`}>
-    <svg
-      viewBox="0 0 283 347"
-      className="h-12 w-10"
-      xmlns="http://www.w3.org/2000/svg"
-      shapeRendering="crispEdges"
-      aria-hidden="true"
-    >
-      {/* Plant leaves - dark outlines */}
-      <g stroke="#171717" strokeWidth="7" strokeLinejoin="miter">
-        {/* Left leaf */}
-        <path
-          d="M105 202 H65 V189 H58 V180 H50 V145 H50 V111 H79 V119 H91 V133 H104 V149 H113 V202 Z"
-          fill="#347D27"
-        />
+export const CornerPlant: React.FC<{ className?: string }> = ({ className = '' }) => {
+  const season = useSeason();
+  const pal = PLANT_PALETTES[season];
 
-        {/* Right leaf */}
-        <path
-          d="M170 202 H170 V149 H179 V133 H192 V119 H204 V111 H230 V145 H230 V180 H222 V189 H215 V202 Z"
-          fill="#347D27"
-        />
+  return (
+    <div className={`pointer-events-none z-10 ${className}`}>
+      <svg
+        viewBox="0 0 283 347"
+        className="h-12 w-10"
+        xmlns="http://www.w3.org/2000/svg"
+        shapeRendering="crispEdges"
+        aria-hidden="true"
+      >
+        {/* Plant leaves - dark outlines */}
+        <g stroke="#171717" strokeWidth="7" strokeLinejoin="miter">
+          {/* Left leaf */}
+          <path
+            d="M105 202 H65 V189 H58 V180 H50 V145 H50 V111 H79 V119 H91 V133 H104 V149 H113 V202 Z"
+            fill={pal.side}
+          />
 
-        {/* Middle leaf */}
-        <path
-          d="M113 202 V151 H113 V124 H120 V94 H127 V77 H135 V72 H148 V77 H155 V94 H163 V124 H170 V151 V202 Z"
-          fill="#398C2B"
-        />
-      </g>
+          {/* Right leaf */}
+          <path
+            d="M170 202 H170 V149 H179 V133 H192 V119 H204 V111 H230 V145 H230 V180 H222 V189 H215 V202 Z"
+            fill={pal.side}
+          />
 
-      {/* Middle leaf details */}
-      <g fill="#56A83C">
-        <path d="M135 80 H148 V94 H155 V125 H148 V145 H135 V119 H127 V94 H135 Z" />
-        <rect x="135" y="68" width="13" height="8" />
-        <rect x="127" y="94" width="8" height="13" />
-      </g>
-      <g fill="#286C25">
-        <rect x="155" y="111" width="8" height="27" />
-        <rect x="148" y="145" width="14" height="22" />
-        <rect x="120" y="125" width="8" height="26" />
-        <rect x="135" y="158" width="13" height="35" />
-      </g>
+          {/* Middle leaf */}
+          <path
+            d="M113 202 V151 H113 V124 H120 V94 H127 V77 H135 V72 H148 V77 H155 V94 H163 V124 H170 V151 V202 Z"
+            fill={pal.mid}
+          />
+        </g>
 
-      {/* Left leaf details */}
-      <g fill="#55A83A">
-        <path d="M54 115 H77 V124 H91 V145 H105 V158 H93 V151 H78 V137 H65 V128 H54 Z" />
-        <rect x="62" y="145" width="14" height="13" />
-      </g>
-      <g fill="#286B25">
-        <rect x="78" y="132" width="13" height="21" />
-        <rect x="91" y="153" width="14" height="27" />
-        <rect x="64" y="163" width="14" height="20" />
-        <rect x="78" y="183" width="27" height="14" />
-      </g>
+        {/* Middle leaf details */}
+        <g fill={pal.light}>
+          <path d="M135 80 H148 V94 H155 V125 H148 V145 H135 V119 H127 V94 H135 Z" />
+          <rect x="135" y="68" width="13" height="8" />
+          <rect x="127" y="94" width="8" height="13" />
+        </g>
+        <g fill={pal.dark}>
+          <rect x="155" y="111" width="8" height="27" />
+          <rect x="148" y="145" width="14" height="22" />
+          <rect x="120" y="125" width="8" height="26" />
+          <rect x="135" y="158" width="13" height="35" />
+        </g>
 
-      {/* Right leaf details */}
-      <g fill="#55A83A">
-        <path d="M178 145 H192 V124 H205 V115 H227 V128 H215 V137 H201 V151 H187 V158 H178 Z" />
-        <rect x="207" y="145" width="13" height="13" />
-      </g>
-      <g fill="#286B25">
-        <rect x="179" y="153" width="14" height="27" />
-        <rect x="193" y="132" width="13" height="21" />
-        <rect x="207" y="163" width="14" height="20" />
-        <rect x="179" y="183" width="27" height="14" />
-      </g>
+        {/* Left leaf details */}
+        <g fill={pal.light}>
+          <path d="M54 115 H77 V124 H91 V145 H105 V158 H93 V151 H78 V137 H65 V128 H54 Z" />
+          <rect x="62" y="145" width="14" height="13" />
+        </g>
+        <g fill={pal.dark}>
+          <rect x="78" y="132" width="13" height="21" />
+          <rect x="91" y="153" width="14" height="27" />
+          <rect x="64" y="163" width="14" height="20" />
+          <rect x="78" y="183" width="27" height="14" />
+        </g>
+
+        {/* Right leaf details */}
+        <g fill={pal.light}>
+          <path d="M178 145 H192 V124 H205 V115 H227 V128 H215 V137 H201 V151 H187 V158 H178 Z" />
+          <rect x="207" y="145" width="13" height="13" />
+        </g>
+        <g fill={pal.dark}>
+          <rect x="179" y="153" width="14" height="27" />
+          <rect x="193" y="132" width="13" height="21" />
+          <rect x="207" y="163" width="14" height="20" />
+          <rect x="179" y="183" width="27" height="14" />
+        </g>
 
       {/* Pot body outline */}
       <path
@@ -132,7 +147,8 @@ export const CornerPlant: React.FC<{ className?: string }> = ({ className = '' }
       </g>
     </svg>
   </div>
-);
+  );
+};
 
 interface RoomTitlePillProps {
   title: string;

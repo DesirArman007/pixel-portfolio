@@ -1,4 +1,12 @@
+import { createContext, useContext } from 'react';
+
 export type SeasonKey = 'summer' | 'spring' | 'autumn' | 'winter';
+
+export const SeasonContext = createContext<SeasonKey>('summer');
+
+export function useSeason(): SeasonKey {
+  return useContext(SeasonContext);
+}
 
 export interface SeasonMeta {
   key: SeasonKey;

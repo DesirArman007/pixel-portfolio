@@ -1,31 +1,30 @@
 import React from 'react';
-import { Briefcase, GraduationCap, Laptop, Rocket } from 'lucide-react';
 import { CornerPlant, PixelActionButton } from './RoomPrimitives';
 
 const TIMELINE_NODES = [
   {
     label: 'B.Tech / CS',
     sub: 'Foundations',
-    icon: GraduationCap,
-    bg: 'bg-sky-100 text-sky-800',
+    image: 'https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f393.svg',
+    bg: 'bg-sky-100',
   },
   {
     label: 'Freelance',
     sub: 'TAQA & GoTechy',
-    icon: Laptop,
-    bg: 'bg-indigo-100 text-indigo-800',
+    image: 'https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f4bb.svg',
+    bg: 'bg-indigo-100',
   },
   {
     label: 'Backend Intern',
     sub: '@ Tensorik',
-    icon: Briefcase,
-    bg: 'bg-amber-100 text-amber-800',
+    image: 'https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f4bc.svg',
+    bg: 'bg-amber-100',
   },
   {
     label: 'Open to',
     sub: 'Exciting Roles!',
-    icon: Rocket,
-    bg: 'bg-rose-100 text-rose-700',
+    image: 'https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f680.svg',
+    bg: 'bg-rose-100',
   },
 ];
 
@@ -37,22 +36,24 @@ export const ExperienceRoom: React.FC = () => {
         {/* Connecting emerald track */}
         <div className="pointer-events-none absolute left-8 right-8 top-6 h-1 rounded-full bg-emerald-600" />
 
-        {TIMELINE_NODES.map((node) => {
-          const Icon = node.icon;
-          return (
-            <div key={node.label} className="relative z-10 flex w-1/4 flex-col items-center text-center">
-              <div
-                className={`flex h-12 w-12 items-center justify-center rounded-full border-2 border-stone-900 shadow-[0_2px_0_#1c1917] ${node.bg}`}
-              >
-                <Icon className="h-5 w-5" />
-              </div>
-              <span className="mt-1.5 font-display text-[10px] font-bold leading-tight text-stone-900">
-                {node.label}
-              </span>
-              <span className="text-[8px] font-medium text-stone-600">{node.sub}</span>
+        {TIMELINE_NODES.map((node) => (
+          <div key={node.label} className="relative z-10 flex w-1/4 flex-col items-center text-center">
+            <div
+              className={`flex h-12 w-12 items-center justify-center rounded-full border-2 border-stone-900 p-2 shadow-[0_2px_0_#1c1917] ${node.bg}`}
+            >
+              <img
+                src={node.image}
+                alt={node.label}
+                loading="lazy"
+                className="h-7 w-7 object-contain"
+              />
             </div>
-          );
-        })}
+            <span className="mt-1.5 font-display text-[10px] font-bold leading-tight text-stone-900">
+              {node.label}
+            </span>
+            <span className="text-[8px] font-medium text-stone-600">{node.sub}</span>
+          </div>
+        ))}
       </div>
 
       <PixelActionButton variant="amber" className="mt-3">

@@ -8,6 +8,7 @@ import {
   Zap,
 } from 'lucide-react';
 import type { RoomId } from '../../data/portfolioData';
+import { useSeason, type SeasonKey } from '../../game/config/seasons';
 import {
   FLOOR_HEIGHT,
   FLOOR_WIDTH,
@@ -36,6 +37,13 @@ interface FloorplanProps {
   onInspect: (id: RoomId) => void;
 }
 
+const GARDEN_FRAME_BG: Record<SeasonKey, string> = {
+  spring: 'bg-[#4d8c3a]',
+  summer: 'bg-[#3a6b2c]',
+  autumn: 'bg-[#8c5222]',
+  winter: 'bg-[#5e7f8e]',
+};
+
 export const Floorplan: React.FC<FloorplanProps> = ({
   playerPos,
   jumpHeight,
@@ -45,6 +53,7 @@ export const Floorplan: React.FC<FloorplanProps> = ({
   nearbyRoom,
   onInspect,
 }) => {
+  const season = useSeason();
   const containerRef = useRef<HTMLDivElement>(null);
   const [scale, setScale] = useState(1);
 
@@ -65,8 +74,10 @@ export const Floorplan: React.FC<FloorplanProps> = ({
 
   return (
     <div className="mx-auto w-full max-w-[1160px] px-2 sm:px-0 py-3">
-      {/* Lush green garden frame around the studio */}
-      <div className="rounded-2xl border-4 border-stone-900 bg-[#3a6b2c] p-2 sm:p-2.5 shadow-[0_14px_40px_rgba(0,0,0,0.5)]">
+      {/* Seasonal garden frame around the studio */}
+      <div
+        className={`rounded-2xl border-4 border-stone-900 ${GARDEN_FRAME_BG[season]} p-2 sm:p-2.5 shadow-[0_14px_40px_rgba(0,0,0,0.5)] transition-colors duration-300`}
+      >
         <div
           ref={containerRef}
           style={{

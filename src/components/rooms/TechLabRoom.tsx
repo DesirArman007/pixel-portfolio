@@ -2,14 +2,46 @@ import React from 'react';
 import { CornerPlant, PixelActionButton, RoomCard } from './RoomPrimitives';
 
 const TECH_BADGES = [
-  { label: 'TS', bg: 'bg-sky-100 text-sky-700 border-sky-300' },
-  { label: 'Go', bg: 'bg-cyan-100 text-cyan-800 border-cyan-300' },
-  { label: 'Node', bg: 'bg-emerald-100 text-emerald-800 border-emerald-300' },
-  { label: 'Next', bg: 'bg-stone-900 text-white border-stone-700' },
-  { label: 'Docker', bg: 'bg-blue-100 text-blue-700 border-blue-300' },
-  { label: 'K8s', bg: 'bg-indigo-100 text-indigo-700 border-indigo-300' },
-  { label: 'Azure', bg: 'bg-sky-200 text-sky-900 border-sky-400' },
-  { label: 'Redis', bg: 'bg-rose-100 text-rose-700 border-rose-300' },
+  {
+    label: 'TypeScript',
+    logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg',
+    bg: 'bg-sky-50 border-sky-200',
+  },
+  {
+    label: 'Go',
+    logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/go/go-original.svg',
+    bg: 'bg-cyan-50 border-cyan-200',
+  },
+  {
+    label: 'Node.js',
+    logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg',
+    bg: 'bg-emerald-50 border-emerald-200',
+  },
+  {
+    label: 'Next.js',
+    logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nextjs/nextjs-original.svg',
+    bg: 'bg-stone-100 border-stone-300',
+  },
+  {
+    label: 'Docker',
+    logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg',
+    bg: 'bg-blue-50 border-blue-200',
+  },
+  {
+    label: 'Kubernetes',
+    logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/kubernetes/kubernetes-plain.svg',
+    bg: 'bg-indigo-50 border-indigo-200',
+  },
+  {
+    label: 'Azure',
+    logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/azure/azure-original.svg',
+    bg: 'bg-sky-50 border-sky-300',
+  },
+  {
+    label: 'Redis',
+    logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/redis/redis-original.svg',
+    bg: 'bg-rose-50 border-rose-200',
+  },
 ];
 
 export const TechLabRoom: React.FC = () => {
@@ -39,9 +71,15 @@ export const TechLabRoom: React.FC = () => {
           {TECH_BADGES.map((badge) => (
             <div
               key={badge.label}
-              className={`flex h-9 items-center justify-center rounded-lg border font-pixel text-[9px] font-bold shadow-[0_1px_0_rgba(0,0,0,0.1)] ${badge.bg}`}
+              title={badge.label}
+              className={`flex h-9 items-center justify-center rounded-lg border p-1.5 shadow-[0_1px_0_rgba(0,0,0,0.1)] ${badge.bg}`}
             >
-              {badge.label}
+              <img
+                src={badge.logo}
+                alt={badge.label}
+                loading="lazy"
+                className="h-6 w-6 object-contain"
+              />
             </div>
           ))}
         </div>

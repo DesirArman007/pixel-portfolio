@@ -56,7 +56,7 @@ export const PORTFOLIO_DATA = {
       github: 'https://github.com/DesirArman007',
       linkedin: 'https://www.linkedin.com/in/desirarman/',
       x: 'https://x.com',
-      resume: '/resume.pdf',
+      resume: `${import.meta.env.BASE_URL}resume.pdf`,
     },
   },
 

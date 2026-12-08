@@ -1,6 +1,6 @@
 import { useCallback, useState } from 'react';
 import type { RoomId } from './data/portfolioData';
-import { getSeasonFromMonth, type SeasonKey } from './game/config/seasons';
+import { getSeasonFromMonth, SeasonContext, type SeasonKey } from './game/config/seasons';
 import { usePlayerMovement } from './game/engine/usePlayerMovement';
 import { HeaderWall } from './components/world/HeaderWall';
 import { Floorplan } from './components/world/Floorplan';
@@ -30,34 +30,36 @@ export function App() {
   });
 
   return (
-    <div className="min-h-screen bg-[#559b49] flex flex-col">
-      <HeaderWall
-        season={season}
-        onSeasonChange={setSeason}
-        onOpenSection={handleInspect}
-      />
-
-      <GrassBackground season={season}>
-        <main className="flex-1">
-          <Floorplan
-            playerPos={pos}
-            jumpHeight={jumpHeight}
-            blasts={blasts}
-            isMoving={isMoving}
-            direction={direction}
-            nearbyRoom={nearbyRoom}
-            onInspect={handleInspect}
-          />
-        </main>
-
-        <FooterHud
-          onInspect={handleInspect}
-          onVirtualKey={setVirtualKey}
+    <SeasonContext.Provider value={season}>
+      <div className="min-h-screen bg-[#559b49] flex flex-col">
+        <HeaderWall
+          season={season}
+          onSeasonChange={setSeason}
+          onOpenSection={handleInspect}
         />
-      </GrassBackground>
 
-      <InspectModal activeRoom={activeRoom} onClose={() => setActiveRoom(null)} />
-    </div>
+        <GrassBackground season={season}>
+          <main className="flex-1">
+            <Floorplan
+              playerPos={pos}
+              jumpHeight={jumpHeight}
+              blasts={blasts}
+              isMoving={isMoving}
+              direction={direction}
+              nearbyRoom={nearbyRoom}
+              onInspect={handleInspect}
+            />
+          </main>
+
+          <FooterHud
+            onInspect={handleInspect}
+            onVirtualKey={setVirtualKey}
+          />
+        </GrassBackground>
+
+        <InspectModal activeRoom={activeRoom} onClose={() => setActiveRoom(null)} />
+      </div>
+    </SeasonContext.Provider>
   );
 }
 

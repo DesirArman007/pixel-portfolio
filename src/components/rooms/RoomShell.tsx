@@ -1,11 +1,21 @@
 import React from 'react';
 import type { RoomId } from '../../data/portfolioData';
-import { CornerPlant, RoomTitlePill } from './RoomPrimitives';
+import { useSeason, type SeasonKey } from '../../game/config/seasons';
+
+const SEASON_ROOM_STYLES: Record<
+  SeasonKey,
+  { border: string; tint: string }
+> = {
+  spring: { border: 'border-[#8b522a]', tint: 'bg-pink-300/10' },
+  summer: { border: 'border-[#8b522a]', tint: 'bg-transparent' },
+  autumn: { border: 'border-[#7a3e1c]', tint: 'bg-amber-400/10' },
+  winter: { border: 'border-[#5a6d80]', tint: 'bg-sky-300/15' },
+};
 
 interface RoomShellProps {
   id: Exclude<RoomId, 'corkboard'>;
   title: string;
-  icon: React.ReactNode;
+  icon?: React.ReactNode;
   floorClass: string;
   doorPosition: 'top' | 'bottom';
   doorOffsetPercent: number;
@@ -19,7 +29,6 @@ interface RoomShellProps {
 export const RoomShell: React.FC<RoomShellProps> = ({
   id,
   title,
-  icon,
   floorClass,
   doorPosition,
   doorOffsetPercent,
@@ -29,6 +38,9 @@ export const RoomShell: React.FC<RoomShellProps> = ({
   style,
   children,
 }) => {
+  const season = useSeason();
+  const seasonStyle = SEASON_ROOM_STYLES[season];
+
   return (
     <div
       style={style}
@@ -42,7 +54,7 @@ export const RoomShell: React.FC<RoomShellProps> = ({
         }
       }}
       aria-label={`Inspect ${title}`}
-      className={`group absolute cursor-pointer select-none rounded-lg border-[6px] border-[#8b522a] outline-2 outline-stone-900 ${floorClass} transition-shadow duration-150 ${
+      className={`group absolute cursor-pointer select-none rounded-lg border-[6px] ${seasonStyle.border} outline-2 outline-stone-900 ${floorClass} transition-shadow duration-150 ${
         isActive
           ? 'ring-4 ring-amber-400 shadow-[0_0_26px_rgba(251,191,36,0.55)]'
           : 'hover:ring-2 hover:ring-amber-300/90 shadow-[0_6px_0_rgba(28,25,23,0.45)]'
@@ -57,22 +69,16 @@ export const RoomShell: React.FC<RoomShellProps> = ({
       />
 
       {/* Room Interior */}
-      <div
-        className={`relative h-full w-full overflow-hidden ${
-          noPadding ? '' : doorPosition === 'bottom' ? 'p-3 pt-8' : 'p-3 pb-8'
-        }`}
-      >
+      <div className={`relative h-full w-full overflow-hidden ${noPadding ? '' : 'p-3'}`}>
         {children}
+        {/* Subtle seasonal atmosphere tint */}
+        <div className={`pointer-events-none absolute inset-0 ${seasonStyle.tint}`} />
+        {season === 'winter' && (
+          <div className="pointer-events-none absolute inset-x-0 top-0 h-1 bg-sky-100/75" />
+        )}
       </div>
-
-      {/* Room Title Pill (top for top-row rooms, bottom for bottom-row rooms) */}
-      <RoomTitlePill
-        title={title}
-        icon={icon}
-        position={doorPosition === 'bottom' ? 'top' : 'bottom'}
-      />
     </div>
   );
 };
 
-export const PixelPlant = CornerPlant;
+export { CornerPlant as PixelPlant } from './RoomPrimitives';
